@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fernando Varela Roman | Portfolio</title>
-  <meta name="description" content="Fernando Varela Roman: Data Scientist &amp; Developer. Machine learning, NLP, risk analytics and data visualization." />
+  <meta name="description" content="Fernando Varela Roman: Data Engineer. ETL/ELT pipelines, data modeling, Apache Spark, AWS, SQL, Python and Generative AI." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://varefer.github.io/Personal-web/" />
   <meta property="og:title" content="Fernando Varela Roman | Portfolio" />
-  <meta property="og:description" content="Data Scientist &amp; Developer. Machine learning, NLP, risk analytics and data visualization." />
+  <meta property="og:description" content="Data Engineer. ETL/ELT pipelines, data modeling, Apache Spark, AWS, SQL, Python and Generative AI." />
   <meta property="og:image" content="https://varefer.github.io/Personal-web/foto.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230e0e0e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23c9a96e' text-anchor='middle'%3EFV%3C/text%3E%3C/svg%3E" />
@@ -308,12 +308,19 @@
 
     /* ===== SKILLS ===== */
     #skills { padding: 5rem 2.5rem; background-color: var(--bg-deep); }
-    .skills-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1150px) { .skills-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+    @media (max-width: 768px) { .skills-grid { grid-template-columns: 1fr; } }
     .skill-card {
       background: var(--bg-card);
       padding: 1.8rem;
       border-radius: 4px;
-      width: 280px;
       border: 1px solid transparent;
       transition: border-color 0.25s;
     }
@@ -362,8 +369,29 @@
       margin: 0;
     }
 
+    .languages-note {
+      text-align: center;
+      color: var(--text-mid);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin: 2.5rem 0 0 0;
+    }
+
+    /* ===== EDUCATION ===== */
+    #education { padding: 5rem 2.5rem; background-color: var(--bg-deep); }
+    .edu-card {
+      max-width: 800px;
+      margin: 0 auto 1rem auto;
+      background: var(--bg-card);
+      padding: 1.4rem 2rem;
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+    }
+    .edu-card h3 { color: var(--white); font-size: 1rem; margin: 0 0 0.3rem 0; }
+    .edu-card .exp-meta { margin: 0; }
+
     /* ===== CONTACT ===== */
-    #contact { padding: 5rem 2.5rem; background-color: var(--bg-deep); text-align: center; }
+    #contact { padding: 5rem 2.5rem; background-color: var(--bg-mid); text-align: center; }
     #contact h2 {
       font-family: 'Playfair Display', serif;
       font-size: 2.2rem;
@@ -458,10 +486,10 @@
       .tag { display: none; }
 
       .project-card, .skill-card { width: 100% !important; max-width: 100% !important; }
-      .exp-card { margin-left: 0 !important; margin-right: 0 !important; }
+      .exp-card, .edu-card { margin-left: 0 !important; margin-right: 0 !important; }
       .modal-content { width: 92% !important; margin: 8% auto !important; padding: 1.4rem !important; }
 
-      #projects, #skills, #experience, #contact {
+      #projects, #skills, #experience, #education, #contact {
         padding-left: 1.2rem !important;
         padding-right: 1.2rem !important;
       }
@@ -484,6 +512,7 @@
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -491,11 +520,11 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-text">
-      <p class="hero-eyebrow">Data Scientist &amp; Developer</p>
+      <p class="hero-eyebrow">Data Engineer · Generative AI</p>
       <h2>Fernando<br>Varela Roman</h2>
       <div class="hero-divider"></div>
-      <h3>Turning data into decisions</h3>
-      <p>I specialize in developing intelligent solutions that enhance operational efficiency and support strategic decision-making. From machine learning models for industrial classification to real-time analytics and data visualization — I build things that matter.</p>
+      <h3>Reliable data, from source to production</h3>
+      <p>Data Engineer with 5+ years of experience building production ETL/ELT pipelines, data models, and data quality frameworks in banking and retail. Hands-on with Python, SQL, Apache Spark, and AWS. Currently automating accounting data workflows at Grupo Salinas with LLMs and multi-agent systems under strict data governance.</p>
       <div class="buttons">
         <a href="#projects" class="view-work">View My Work</a>
         <a href="#contact" class="btn-outline">Get In Touch</a>
@@ -503,9 +532,9 @@
     </div>
     <div class="profile-section">
       <img src="foto.jpg" alt="Fernando Varela Roman">
-      <div class="tag swift">Finance</div>
-      <div class="tag ml">ML</div>
-      <div class="tag ai">AI</div>
+      <div class="tag swift">AWS</div>
+      <div class="tag ml">Spark</div>
+      <div class="tag ai">GenAI</div>
       <div class="tag python">Python</div>
       <div class="tag sql">SQL</div>
     </div>
@@ -611,33 +640,46 @@
     <p class="section-sub">Expertise</p>
     <div class="skills-grid">
       <div class="skill-card">
-        <h3>Data Science</h3>
+        <h3>Data Engineering</h3>
         <ul>
-          <li>Python</li>
+          <li>ETL/ELT Processes</li>
+          <li>Data Modeling &amp; Warehouse Design</li>
+          <li>Lakehouse &amp; Distributed Processing</li>
+          <li>Pipeline Orchestration &amp; Monitoring</li>
+          <li>Data Quality, Reconciliation &amp; Lineage</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Generative AI</h3>
+        <ul>
+          <li>LLMs</li>
+          <li>AI Agents &amp; Multi-Agent Systems</li>
+          <li>Prompt Design</li>
+          <li>Human-in-the-Loop Validation</li>
           <li>Machine Learning</li>
-          <li>Data Analysis</li>
-          <li>Pandas / NumPy / Scikit-learn</li>
         </ul>
       </div>
       <div class="skill-card">
-        <h3>Development</h3>
+        <h3>Languages &amp; Tools</h3>
         <ul>
-          <li>HTML / CSS / JS</li>
-          <li>React</li>
-          <li>SQL &amp; NoSQL</li>
-          <li>API Integration</li>
+          <li>Python (pandas, PySpark, NumPy, scikit-learn)</li>
+          <li>Apache Spark</li>
+          <li>SQL: Redshift, PostgreSQL, MySQL/MariaDB, SQL Server</li>
+          <li>Snowflake · Parquet · Power BI</li>
+          <li>Git · Docker · Kubernetes</li>
         </ul>
       </div>
       <div class="skill-card">
-        <h3>Tools &amp; Platforms</h3>
+        <h3>Cloud Platforms</h3>
         <ul>
-          <li>Power BI / Looker Studio</li>
-          <li>Excel / Tableau</li>
-          <li>Git / GitHub / Docker</li>
+          <li>AWS: Redshift, S3, Glue, Athena</li>
+          <li>AWS: Lambda, EC2, SageMaker</li>
           <li>Google Cloud Platform</li>
+          <li>Microsoft Azure</li>
         </ul>
       </div>
     </div>
+    <p class="languages-note">Spanish (Native) · English (C2)</p>
   </section>
 
   <!-- EXPERIENCE -->
@@ -646,42 +688,68 @@
     <p class="section-sub">Career</p>
 
     <div class="exp-card">
-      <h3><i class="fas fa-database" style="margin-right:10px; color:var(--accent);"></i>Data Science Coordinator – Risk Intelligence</h3>
-      <p class="exp-meta">Banregio · Aug 2025 – Present · Monterrey, NL</p>
+      <h3><i class="fas fa-robot" style="margin-right:10px; color:var(--accent);"></i>Data Science Consultant</h3>
+      <p class="exp-meta">Grupo Salinas · Aug 2026 – Present · Mexico City, MX</p>
       <ul>
-        <li>Designed and validated predictive risk models (GLMs, gradient boosting, logistic regression) for credit origination scoring, building statistical frameworks to benchmark outputs against development baselines.</li>
-        <li>Built cohort-based vintage analysis pipelines tracking delinquency rates across multiple maturation months, enabling risk stratification and early detection of portfolio deterioration trends.</li>
-        <li>Communicated quantitative findings through executive dashboards in Power BI to cross-functional teams, ensuring analytical outputs met regulatory standards and informed strategic decisions.</li>
+        <li>Deliver high-impact accounting data changes to production (instant payments, commissions, cashback, tax deductions) through a standardized SQL setup, rollback, and validation framework, matching source data exactly on every release, including a 1,274-record deployment.</li>
+        <li>Built an automated data quality audit in Python and SQL that profiles the accounting configuration database (MySQL/MariaDB), surfacing 250+ inconsistencies on its first run and generating production-ready correction scripts.</li>
+        <li>Architected an internal LLM-powered platform (Python, HTML/JS) that converts business requirements into SQL deployment scripts from a library of reusable patterns, reproducing expert results in blind tests (100% record match in one case).</li>
+        <li>Designed a multi-agent AI system (database querying, Excel ingestion, adversarial review) on a governed read-only data access layer with SELECT-only production rules, lowering cost per task and adding a pre-release quality gate.</li>
       </ul>
     </div>
 
     <div class="exp-card">
-      <h3><i class="fas fa-chart-line" style="margin-right:10px; color:var(--accent);"></i>Business Development</h3>
+      <h3><i class="fas fa-database" style="margin-right:10px; color:var(--accent);"></i>Data Science Coordinator – Risk Intelligence</h3>
+      <p class="exp-meta">Banregio · Aug 2025 – Aug 2026 · Monterrey, NL</p>
+      <ul>
+        <li>Built and optimized ETL/ELT pipelines on AWS (Redshift, S3, Glue, Athena, Lambda) with advanced multi-CTE SQL, powering credit origination monitoring across 5 lending products (credit cards, auto, personal, SME, fintech).</li>
+        <li>Designed a production alerting system on SageMaker and Redshift with 4 statistical detection methods and empirically calibrated thresholds to flag anomalies in credit card originations.</li>
+        <li>Engineered a Python validation pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level, serving as the quality gate for every model release.</li>
+        <li>Authored data dictionaries and policy-engine variable mappings adopted as the cross-team standard; deployed gradient boosting and GLM models to production with Docker-based reproducible execution.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <h3><i class="fas fa-chart-line" style="margin-right:10px; color:var(--accent);"></i>Business Development Analyst</h3>
       <p class="exp-meta">London Consulting Group · Aug 2024 – Dec 2024 · Monterrey, NL</p>
       <ul>
-        <li>Developed and maintained interactive dashboards in Power BI to visualize key sales metrics and pipeline performance, supporting data-driven business development decisions.</li>
-        <li>Managed and optimized CRM databases using HubSpot, automating reporting pipelines to improve data accuracy and reduce manual effort across the sales team.</li>
+        <li>Automated CRM data workflows (deduplication, cleansing, enrichment, scheduled reporting), eliminating manual processing, and built Power BI data models with custom DAX for sales-pipeline and revenue analytics.</li>
       </ul>
     </div>
 
     <div class="exp-card">
-      <h3><i class="fas fa-shield-alt" style="margin-right:10px; color:var(--accent);"></i>IT Cybersecurity Intern</h3>
-      <p class="exp-meta">FEMSA-OXXO · Aug 2023 – Dec 2023 · Monterrey, NL</p>
+      <h3><i class="fas fa-shield-alt" style="margin-right:10px; color:var(--accent);"></i>IT Cybersecurity Analyst</h3>
+      <p class="exp-meta">FEMSA · Aug 2023 – Dec 2023 · Monterrey, NL</p>
       <ul>
-        <li>Detected, monitored, and documented security alerts to identify vulnerabilities.</li>
-        <li>Strengthened cybersecurity posture through threat assessment and incident reporting.</li>
-        <li>Created awareness platforms on best practices in computer security.</li>
+        <li>Analyzed and triaged security alerts across distributed enterprise systems using data-driven anomaly detection, coordinating incident response with cross-functional technical teams.</li>
       </ul>
     </div>
 
     <div class="exp-card">
-      <h3><i class="fas fa-boxes" style="margin-right:10px; color:var(--accent);"></i>Inventory, Sales and Marketing Coordinator</h3>
+      <h3><i class="fas fa-boxes" style="margin-right:10px; color:var(--accent);"></i>Data and Analytics Coordinator</h3>
       <p class="exp-meta">Impulsora del Sur · Aug 2019 – Jun 2022 · Mexico City, MX</p>
       <ul>
-        <li>Automated data collection pipelines using Python and SQL for real-time analytics.</li>
-        <li>Conducted statistical analyses and A/B testing for marketing strategy evaluation.</li>
-        <li>Led sales and customer service team; financial analysis with Excel.</li>
+        <li>Replaced manual reporting with scheduled, reproducible Python and SQL ETL jobs over MySQL, covering the full lifecycle from ingestion to executive reporting.</li>
+        <li>Built customer segmentation and demand forecasting models and financial reports supporting monthly executive budget reviews.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-sub">Background</p>
+    <div class="edu-card">
+      <h3>B.Sc. in Data Science and Mathematics</h3>
+      <p class="exp-meta">Tecnológico de Monterrey (ITESM) · 2021 – 2025 · Monterrey, NL</p>
+    </div>
+    <div class="edu-card">
+      <h3>Diploma in Economics and Finance</h3>
+      <p class="exp-meta">Tecnológico de Monterrey (ITESM) · 2024 · Monterrey, NL</p>
+    </div>
+    <div class="edu-card">
+      <h3>International Program in Argumentation and Debate</h3>
+      <p class="exp-meta">Anglo-American University · 2024 · Prague, Czech Republic</p>
     </div>
   </section>
 
@@ -689,8 +757,8 @@
   <section id="contact">
     <h2>Let's Connect</h2>
     <p class="section-sub" style="margin-bottom:1.2rem;">Contact</p>
-    <p>Open to collaborations at the intersection of data science, AI, and finance. I enjoy building smart, scalable solutions that drive strategic impact. Let's build something meaningful together.</p>
-    <a href="CV_FERNANDOVARELA.pdf" download class="btn-cv">Download CV</a>
+    <p>Open to opportunities in data engineering and generative AI. I enjoy building reliable, scalable data platforms that teams can trust in production. Let's build something meaningful together.</p>
+    <a href="CV_FernandoVarela_DataEngineer.pdf" download class="btn-cv">Download CV</a>
     <div class="social-row">
       <a href="https://www.linkedin.com/in/fernando-varela-roman-444290279/" target="_blank" class="social-icon">
         <img src="linkedin.png" alt="LinkedIn" style="width:26px; height:26px;">
