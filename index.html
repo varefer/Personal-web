@@ -2,91 +2,118 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fernando Varela Roman | Portfolio</title>
   <meta name="description" content="Fernando Varela Roman: Data Engineer. ETL/ELT pipelines, data modeling, Apache Spark, AWS, SQL, Python and Generative AI." />
+  <meta name="theme-color" content="#0e0e0e" />
+  <link rel="canonical" href="https://varefer.github.io/Personal-web/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://varefer.github.io/Personal-web/" />
   <meta property="og:title" content="Fernando Varela Roman | Portfolio" />
   <meta property="og:description" content="Data Engineer. ETL/ELT pipelines, data modeling, Apache Spark, AWS, SQL, Python and Generative AI." />
   <meta property="og:image" content="https://varefer.github.io/Personal-web/foto.jpg" />
+  <meta property="og:image:width" content="1260" />
+  <meta property="og:image:height" content="685" />
+  <meta property="og:image:alt" content="Portrait of Fernando Varela Roman" />
+  <meta property="og:site_name" content="Fernando Varela Roman" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230e0e0e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23c9a96e' text-anchor='middle'%3EFV%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="foto.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fernando Varela Roman",
+    "jobTitle": "Data Engineer",
+    "url": "https://varefer.github.io/Personal-web/",
+    "image": "https://varefer.github.io/Personal-web/foto.jpg",
+    "email": "mailto:fvr2808@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mexico City", "addressCountry": "MX" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tecnológico de Monterrey" },
+    "worksFor": { "@type": "Organization", "name": "Grupo Salinas" },
+    "knowsAbout": ["Data Engineering", "ETL/ELT", "Data Modeling", "Apache Spark", "AWS", "SQL", "Python", "Generative AI", "Multi-Agent Systems"],
+    "sameAs": ["https://www.linkedin.com/in/nandovr12345/", "https://github.com/varefer"]
+  }
+  </script>
   <style>
-    /* ===== VARIABLES DE PALETA ===== */
+    /* ===== PALETA ===== */
     :root {
       --bg-deep:    #0e0e0e;
       --bg-mid:     #161616;
       --bg-card:    #1e1e1e;
       --bg-card2:   #252525;
-      --accent:     #c9a96e;   /* dorado cálido / café claro */
-      --accent-dim: rgba(201,169,110,0.18);
+      --accent:     #c9a96e;   /* dorado cálido */
+      --accent-hi:  #dbbe88;
+      --accent-dim: rgba(201,169,110,0.14);
       --border:     rgba(201,169,110,0.2);
       --text-hi:    #f2f0ec;
       --text-mid:   #b0aca4;
-      --text-lo:    #6b6560;
+      --text-lo:    #969089;
       --white:      #ffffff;
+      --header-h:   64px;
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--bg-deep);
-      margin: 0; padding: 0;
+      margin: 0;
       color: var(--text-hi);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--accent); color: #0e0e0e; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px; z-index: 1000;
+      background: var(--accent); color: #0e0e0e; padding: 0.6rem 1rem; border-radius: 4px;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
 
     /* ===== HEADER ===== */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 2.5rem;
-      background-color: var(--bg-deep);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      height: var(--header-h);
+      padding: 0 2.5rem;
+      background-color: rgba(14,14,14,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100;
       border-bottom: 1px solid var(--border);
     }
-    header h1 {
+    .logo {
       font-family: 'Playfair Display', serif;
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 1.5rem;
-      letter-spacing: 0.05em;
-      margin: 0;
+      color: var(--accent); font-weight: 900; font-size: 1.5rem;
+      letter-spacing: 0.05em; text-decoration: none;
     }
     nav { display: flex; align-items: center; }
     nav a {
-      color: var(--text-mid);
-      margin-left: 2rem;
-      text-decoration: none;
-      font-weight: 400;
-      font-size: 0.9rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.2s;
+      color: var(--text-mid); margin-left: 2rem; text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s; position: relative; padding: 0.3rem 0;
     }
-    nav a:hover { color: var(--accent); }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+    nav a.active::after { transform: scaleX(1); }
     .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-      background: none;
-      border: none;
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 6px; background: none; border: none;
     }
     .hamburger span {
-      display: block;
-      width: 24px; height: 2px;
-      background: var(--text-mid);
-      border-radius: 2px;
-      transition: all 0.3s ease;
+      display: block; width: 24px; height: 2px; background: var(--text-mid);
+      border-radius: 2px; transition: all 0.3s ease;
     }
     .nav-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .nav-open .hamburger span:nth-child(2) { opacity: 0; }
@@ -94,404 +121,319 @@
 
     /* ===== HERO ===== */
     .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5rem 5rem 5rem 5rem;
-      min-height: calc(100vh - 64px);
-      background: var(--bg-deep);
+      display: flex; justify-content: space-between; align-items: center;
       gap: 3rem;
+      padding: 4rem 5rem;
+      min-height: calc(100vh - var(--header-h));
+      max-width: 1400px; margin: 0 auto;
     }
-    .hero-text { flex: 1 1 360px; min-width: 0; max-width: 560px; }
+    .hero-text { flex: 1 1 360px; min-width: 0; max-width: 580px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.78rem; color: var(--text-mid);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.35rem 0.9rem; margin-bottom: 1.6rem;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(201,169,110,0.6); animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(201,169,110,0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(201,169,110,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,169,110,0); }
+    }
     .hero-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 1rem 0;
     }
-    .hero-text h2 {
+    .hero-text h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 3.2rem;
-      color: var(--white);
-      margin: 0 0 0.6rem 0;
-      line-height: 1.15;
+      font-size: 3.4rem; color: var(--white);
+      margin: 0 0 0.6rem 0; line-height: 1.12;
     }
-    .hero-text h3 {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--text-mid);
-      margin-bottom: 1.6rem;
-      letter-spacing: 0.03em;
-    }
-    .hero-divider {
-      width: 48px; height: 2px;
-      background: var(--accent);
-      margin-bottom: 1.6rem;
-    }
-    .hero-text p {
-      color: var(--text-mid);
-      margin-bottom: 2.4rem;
-      font-size: 0.95rem;
-      max-width: 520px;
-    }
+    .hero-divider { width: 48px; height: 2px; background: var(--accent); margin: 1.2rem 0 1.4rem; }
+    .hero-tagline { font-size: 1.05rem; color: var(--text-hi); margin: 0 0 1rem 0; letter-spacing: 0.02em; }
+    .hero-summary { color: var(--text-mid); margin: 0 0 2.2rem 0; font-size: 0.95rem; max-width: 540px; }
     .buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .buttons a {
-      padding: 0.8rem 1.8rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.88rem;
-      letter-spacing: 0.05em;
-      transition: all 0.25s ease;
+    .btn {
+      display: inline-block; padding: 0.8rem 1.8rem; border-radius: 4px;
+      text-decoration: none; font-weight: 500; font-size: 0.88rem; letter-spacing: 0.05em;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
-    .view-work {
-      background: var(--accent);
-      color: #0e0e0e;
-    }
-    .view-work:hover { background: #dbbe88; }
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text-mid);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #0e0e0e; }
+    .btn-primary:hover { background: var(--accent-hi); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text-mid); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-    /* ===== FOTO + TAGS ===== */
-    .profile-section {
-      position: relative;
-      flex: 1 1 400px;
-      max-width: 600px;
-      min-width: 0;
+    .profile-section { flex: 1 1 400px; max-width: 620px; min-width: 0; position: relative; }
+    .profile-section::before {
+      content: ''; position: absolute; inset: 14px -14px -14px 14px;
+      border: 1px solid var(--border); border-radius: 4px; pointer-events: none;
     }
     .profile-section img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1260 / 685;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--border);
+      display: block; position: relative;
+      width: 100%; height: auto; aspect-ratio: 1260 / 685; object-fit: cover;
+      border-radius: 4px; border: 1px solid var(--border);
     }
 
-    /* ===== SECTION TITLES ===== */
+    /* ===== MÉTRICAS ===== */
+    .metrics {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-mid);
+    }
+    .metrics-inner {
+      max-width: 1200px; margin: 0 auto; padding: 2.2rem 2.5rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    }
+    .metric-num {
+      font-family: 'Playfair Display', serif; font-size: 2.3rem; color: var(--accent);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .metric-label { color: var(--text-mid); font-size: 0.85rem; line-height: 1.45; }
+
+    /* ===== SECCIONES ===== */
+    section.block { padding: 6rem 2.5rem; }
     .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: var(--white);
-      text-align: center;
-      margin-bottom: 0.4rem;
+      font-family: 'Playfair Display', serif; font-size: 2.3rem; color: var(--white);
+      text-align: center; margin: 0 0 0.4rem 0;
     }
     .section-sub {
-      text-align: center;
-      color: var(--text-lo);
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 3rem;
+      text-align: center; color: var(--text-lo); font-size: 0.8rem; letter-spacing: 0.18em;
+      text-transform: uppercase; margin: 0 0 3rem 0;
     }
-    .section-sub::before {
-      content: '— ';
-      color: var(--accent);
+    .section-sub::before { content: '— '; color: var(--accent); }
+    .section-sub::after { content: ' —'; color: var(--accent); }
+    .group-label {
+      max-width: 1200px; margin: 0 auto 1.4rem; color: var(--accent);
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 1rem;
     }
-    .section-sub::after {
-      content: ' —';
-      color: var(--accent);
-    }
+    .group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-    /* ===== PROJECTS ===== */
-    #projects { padding: 5rem 2.5rem; background-color: var(--bg-mid); }
+    /* ===== PROYECTOS ===== */
+    #projects { background-color: var(--bg-mid); }
     .projects-grid {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
+      max-width: 1200px; margin: 0 auto 3.5rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;
     }
     .project-card {
-      background: var(--bg-card);
-      padding: 1.8rem;
-      border-radius: 4px;
-      width: 320px;
-      cursor: pointer;
+      position: relative; display: flex; flex-direction: column;
+      background: var(--bg-card); padding: 1.8rem; border-radius: 4px;
       border: 1px solid transparent;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .project-card:hover {
-      border-color: var(--border);
-      transform: translateY(-4px);
+    .project-card:hover, .project-card:focus-within { border-color: var(--border); transform: translateY(-4px); }
+    .card-org {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-lo); margin: 0 0 0.7rem 0;
     }
     .project-card h3 {
-      color: var(--white);
-      font-size: 1rem;
-      margin: 0 0 0.8rem 0;
-      font-family: 'Playfair Display', serif;
-      line-height: 1.4;
+      color: var(--white); font-size: 1.08rem; margin: 0 0 0.8rem 0;
+      font-family: 'Playfair Display', serif; line-height: 1.4;
     }
     .project-card p { color: var(--text-mid); font-size: 0.875rem; margin: 0 0 1rem 0; }
+    .impact {
+      border-left: 2px solid var(--accent); padding-left: 0.8rem;
+      color: var(--text-hi) !important; font-size: 0.85rem !important;
+    }
+    .tags { margin-top: auto; padding-top: 0.4rem; }
     .tags span {
-      display: inline-block;
-      background: var(--accent-dim);
-      color: var(--accent);
-      border-radius: 2px;
-      padding: 0.18rem 0.55rem;
-      font-size: 0.7rem;
-      margin-right: 0.3rem;
-      margin-top: 0.4rem;
-      letter-spacing: 0.04em;
+      display: inline-block; background: var(--accent-dim); color: var(--accent);
+      border-radius: 2px; padding: 0.18rem 0.55rem; font-size: 0.7rem;
+      margin: 0.4rem 0.3rem 0 0; letter-spacing: 0.04em;
     }
-    .project-card a {
-      color: var(--accent);
-      font-weight: 500;
-      font-size: 0.85rem;
-      display: inline-block;
-      margin-top: 1.2rem;
-      text-decoration: none;
+    .badge {
+      display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #0e0e0e; background: var(--accent); padding: 0.15rem 0.5rem; border-radius: 2px;
+      margin-bottom: 0.8rem; align-self: flex-start;
     }
-    .project-card a:hover { text-decoration: underline; }
+    .card-open {
+      align-self: flex-start; margin-top: 1.2rem;
+      background: none; border: none; padding: 0; cursor: pointer;
+      color: var(--accent); font: inherit; font-weight: 500; font-size: 0.85rem;
+    }
+    .card-open::after { content: ''; position: absolute; inset: 0; } /* toda la tarjeta es clicable */
+    .card-open:hover { text-decoration: underline; }
 
-    /* ===== MODALS ===== */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 999;
-      left: 0; top: 0;
-      width: 100%; height: 100%;
-      overflow: auto;
-      background-color: rgba(0,0,0,0.85);
-      padding-top: 60px;
+    /* ===== MODALES (dialog nativo) ===== */
+    dialog {
+      width: min(820px, 92vw); max-height: 88vh; padding: 0;
+      background: var(--bg-card); color: var(--text-hi);
+      border: 1px solid var(--border); border-radius: 6px;
     }
-    .modal-content {
-      background-color: var(--bg-card);
-      margin: 5% auto;
-      padding: 2.5rem;
-      border: 1px solid var(--border);
-      width: 80%;
-      border-radius: 6px;
-      color: var(--text-hi);
-      max-width: 800px;
-    }
-    .modal-content h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--white);
-    }
-    .modal-content h4 { color: var(--accent); margin-top: 1.5rem; }
-    .modal-content p, .modal-content li { color: var(--text-mid); font-size: 0.9rem; }
-    .modal-content img {
-      width: 100%;
-      border-radius: 4px;
-      margin: 1rem 0;
-      border: 1px solid var(--border);
-    }
+    dialog::backdrop { background: rgba(0,0,0,0.82); backdrop-filter: blur(3px); }
+    dialog[open] { animation: pop 0.22s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .dialog-body { padding: 2.5rem; }
+    .dialog-body h2 { font-family: 'Playfair Display', serif; color: var(--white); margin: 0 2.5rem 0.4rem 0; line-height: 1.3; }
+    .dialog-meta { color: var(--text-lo); font-size: 0.82rem; margin: 0 0 1rem 0; }
+    .dialog-body h3 { color: var(--accent); font-size: 1.02rem; margin: 1.6rem 0 0.4rem; }
+    .dialog-body p, .dialog-body li { color: var(--text-mid); font-size: 0.92rem; }
+    .dialog-body img { width: 100%; height: auto; border-radius: 4px; margin: 0.8rem 0; border: 1px solid var(--border); }
     .close {
-      color: var(--text-lo);
-      float: right;
-      font-size: 28px;
-      font-weight: bold;
-      cursor: pointer;
-      line-height: 1;
+      position: sticky; top: 0; float: right; margin: 1rem 1rem 0 0;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-mid);
+      font-size: 1.4rem; line-height: 1; cursor: pointer; z-index: 2;
     }
-    .close:hover { color: var(--accent); }
+    .close:hover { color: var(--accent); border-color: var(--accent); }
+    body.modal-open { overflow: hidden; }
 
     /* ===== SKILLS ===== */
-    #skills { padding: 5rem 2.5rem; background-color: var(--bg-deep); }
+    #skills { background-color: var(--bg-deep); }
     .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto;
     }
-    @media (max-width: 1150px) { .skills-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
-    @media (max-width: 768px) { .skills-grid { grid-template-columns: 1fr; } }
     .skill-card {
-      background: var(--bg-card);
-      padding: 1.8rem;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      transition: border-color 0.25s;
+      background: var(--bg-card); padding: 1.8rem; border-radius: 4px;
+      border: 1px solid transparent; transition: border-color 0.25s;
     }
     .skill-card:hover { border-color: var(--border); }
     .skill-card h3 {
-      color: var(--accent);
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin: 0 0 1.2rem 0;
+      color: var(--accent); font-size: 0.78rem; letter-spacing: 0.15em;
+      text-transform: uppercase; margin: 0 0 1.2rem 0;
     }
-    .skill-card ul {
-      color: var(--text-mid);
-      line-height: 2;
-      padding-left: 1.2rem;
-      margin: 0;
-      font-size: 0.9rem;
-    }
+    .skill-card ul { color: var(--text-mid); line-height: 1.9; padding-left: 1.1rem; margin: 0; font-size: 0.9rem; }
+    .skill-card li::marker { color: var(--accent); }
+    .languages-note { text-align: center; color: var(--text-mid); font-size: 0.85rem; letter-spacing: 0.08em; margin: 2.5rem 0 0 0; }
 
-    /* ===== EXPERIENCE ===== */
-    #experience { padding: 5rem 2.5rem; background-color: var(--bg-mid); }
+    /* ===== EXPERIENCIA (línea de tiempo) ===== */
+    #experience { background-color: var(--bg-mid); }
+    .timeline { max-width: 860px; margin: 0 auto; position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 0.6rem; bottom: 0.6rem;
+      width: 1px; background: var(--border);
+    }
     .exp-card {
-      max-width: 800px;
-      margin: 0 auto 1.5rem auto;
-      background: var(--bg-card);
-      padding: 2rem;
-      border-radius: 4px;
-      border-left: 3px solid var(--accent);
+      position: relative; background: var(--bg-card); padding: 1.8rem 2rem;
+      border-radius: 4px; margin-bottom: 1.5rem; border: 1px solid transparent;
+      transition: border-color 0.25s;
     }
-    .exp-card h3 {
-      color: var(--white);
-      font-size: 1rem;
-      margin: 0 0 0.4rem 0;
+    .exp-card:hover { border-color: var(--border); }
+    .exp-card::before {
+      content: ''; position: absolute; left: calc(-2rem + 1px); top: 2.1rem;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg-mid); border: 2px solid var(--accent);
     }
-    .exp-meta {
-      color: var(--accent);
-      font-size: 0.82rem;
-      margin-bottom: 1rem;
-      letter-spacing: 0.03em;
-    }
-    .exp-card ul {
-      color: var(--text-mid);
-      line-height: 1.9;
-      font-size: 0.88rem;
-      padding-left: 1.2rem;
-      margin: 0;
-    }
+    .exp-card.current::before { background: var(--accent); }
+    .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .exp-card h3 { color: var(--white); font-size: 1.05rem; margin: 0; }
+    .exp-date { color: var(--text-lo); font-size: 0.8rem; letter-spacing: 0.04em; white-space: nowrap; }
+    .exp-meta { color: var(--accent); font-size: 0.85rem; margin: 0.3rem 0 1rem 0; }
+    .exp-card ul { color: var(--text-mid); line-height: 1.8; font-size: 0.9rem; padding-left: 1.1rem; margin: 0; }
+    .exp-card li + li { margin-top: 0.35rem; }
+    .exp-card li::marker { color: var(--accent); }
 
-    .languages-note {
-      text-align: center;
-      color: var(--text-mid);
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      margin: 2.5rem 0 0 0;
-    }
-
-    /* ===== EDUCATION ===== */
-    #education { padding: 5rem 2.5rem; background-color: var(--bg-deep); }
+    /* ===== EDUCACIÓN ===== */
+    #education { background-color: var(--bg-deep); }
+    .edu-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     .edu-card {
-      max-width: 800px;
-      margin: 0 auto 1rem auto;
-      background: var(--bg-card);
-      padding: 1.4rem 2rem;
-      border-radius: 4px;
-      border-left: 3px solid var(--accent);
+      background: var(--bg-card); padding: 1.6rem; border-radius: 4px;
+      border-top: 2px solid var(--accent);
     }
-    .edu-card h3 { color: var(--white); font-size: 1rem; margin: 0 0 0.3rem 0; }
-    .edu-card .exp-meta { margin: 0; }
+    .edu-year { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.1em; margin: 0 0 0.6rem 0; }
+    .edu-card h3 { color: var(--white); font-size: 1rem; margin: 0 0 0.5rem 0; line-height: 1.4; }
+    .edu-card p { color: var(--text-mid); font-size: 0.85rem; margin: 0; }
 
-    /* ===== CONTACT ===== */
-    #contact { padding: 5rem 2.5rem; background-color: var(--bg-mid); text-align: center; }
-    #contact h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: var(--white);
-      margin-bottom: 0.4rem;
+    /* ===== CONTACTO ===== */
+    #contact { background-color: var(--bg-mid); text-align: center; }
+    .contact-text { color: var(--text-mid); font-size: 0.98rem; max-width: 580px; margin: 0 auto 2.5rem auto; }
+    .contact-email {
+      display: inline-block; font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      color: var(--white); text-decoration: none; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; transition: color 0.2s, border-color 0.2s;
     }
-    #contact p {
-      color: var(--text-mid);
-      font-size: 0.95rem;
-      max-width: 580px;
-      margin: 0 auto 2.5rem auto;
-    }
-    .btn-cv {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      background: var(--accent);
-      color: #0e0e0e;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      letter-spacing: 0.05em;
-      transition: background 0.2s;
-    }
-    .btn-cv:hover { background: #dbbe88; }
-    .social-row {
-      margin-top: 2.5rem;
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-    }
+    .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+    .social-row { margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; }
     .social-icon {
-      background: var(--bg-card);
-      padding: 0.9rem;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-      transition: border-color 0.2s, transform 0.2s;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg-card); color: var(--text-hi); border: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
     }
-    .social-icon:hover { border-color: var(--accent); transform: scale(1.08); }
-    .social-icon img { display: block; }
-    .footer-note { margin-top: 3rem; color: var(--text-lo); font-size: 0.82rem; }
+    .social-icon svg { width: 22px; height: 22px; fill: currentColor; }
+    .social-icon:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    footer {
+      background: var(--bg-deep); border-top: 1px solid var(--border);
+      color: var(--text-lo); font-size: 0.82rem; text-align: center; padding: 1.6rem 1rem;
+    }
+
+    /* ===== APARICIÓN AL HACER SCROLL ===== */
+    /* Solo se oculta si hay JavaScript; usa "translate" para no chocar con el hover de las tarjetas */
+    .js .reveal { opacity: 0; translate: 0 18px; transition: opacity 0.6s ease, translate 0.6s ease, transform 0.25s ease, border-color 0.25s ease; }
+    .js .reveal.visible { opacity: 1; translate: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; translate: none; transition: none; }
+      .status-dot, dialog[open] { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      .hero { padding: 4rem 2.5rem; }
-      .hero-text h2 { font-size: 2.6rem; }
+    @media (max-width: 1150px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
     }
-
+    @media (max-width: 960px) {
+      .hero { padding: 3.5rem 2.5rem; }
+      .hero-text h1 { font-size: 2.7rem; }
+      .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+      .edu-grid { grid-template-columns: 1fr; max-width: 640px; }
+    }
     @media (max-width: 768px) {
-      header { padding: 1rem 1.2rem; }
+      header { padding: 0 1.2rem; }
       .hamburger { display: flex; }
       nav {
-        position: absolute;
-        top: 100%; left: 0;
-        width: 100%;
-        background-color: var(--bg-deep);
-        flex-direction: column;
-        align-items: flex-start;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.35s ease, padding 0.35s ease;
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background-color: var(--bg-deep); flex-direction: column; align-items: flex-start;
+        max-height: 0; overflow: hidden; visibility: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease, visibility 0.35s;
         border-bottom: 1px solid var(--border);
       }
-      nav.open { max-height: 300px; padding: 0.8rem 0 1rem 0; }
-      nav a {
-        margin: 0;
-        padding: 0.7rem 1.5rem;
-        display: block;
-        width: 100%;
-        border-bottom: 1px solid rgba(255,255,255,0.04);
-      }
+      nav.open { max-height: 340px; padding: 0.6rem 0 1rem 0; visibility: visible; }
+      nav a { margin: 0; padding: 0.8rem 1.5rem; display: block; width: 100%; }
+      nav a::after { display: none; }
 
       .hero {
-        flex-direction: column-reverse;
-        align-items: center;
-        text-align: center;
-        padding: 2.5rem 1.2rem 3rem;
-        min-height: unset;
-        gap: 2.5rem;
+        flex-direction: column-reverse; text-align: center;
+        padding: 2.2rem 1.2rem 3rem; min-height: unset; gap: 2.2rem;
       }
       .hero-text { max-width: 100%; }
-      .hero-text h2 { font-size: 2rem; }
-      .hero-text p { margin-left: auto; margin-right: auto; }
-      .hero-divider { margin: 0 auto 1.6rem auto; }
+      .hero-text h1 { font-size: 2.1rem; }
+      .hero-summary { margin-left: auto; margin-right: auto; }
+      .hero-divider { margin: 1.2rem auto 1.4rem; }
       .buttons { justify-content: center; }
-
       .profile-section { flex: none; width: 100%; max-width: 560px; }
+      .profile-section::before { display: none; }
 
-      .project-card, .skill-card { width: 100% !important; max-width: 100% !important; }
-      .exp-card, .edu-card { margin-left: 0 !important; margin-right: 0 !important; }
-      .modal-content { width: 92% !important; margin: 8% auto !important; padding: 1.4rem !important; }
-
-      #projects, #skills, #experience, #education, #contact {
-        padding-left: 1.2rem !important;
-        padding-right: 1.2rem !important;
-      }
+      .metrics-inner { padding: 2rem 1.2rem; gap: 1.6rem 1.2rem; }
+      .metric-num { font-size: 1.9rem; }
+      section.block { padding: 4.5rem 1.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .timeline { padding-left: 1.4rem; }
+      .exp-card { padding: 1.4rem; }
+      .exp-card::before { left: calc(-1.4rem + 1px); }
+      .dialog-body { padding: 1.4rem; }
+      .contact-email { font-size: 1.25rem; }
+      .status { font-size: 0.72rem; text-align: left; }
     }
-
     @media (max-width: 480px) {
-      .hero-text h2 { font-size: 1.7rem; }
-      .buttons a { width: 100%; text-align: center; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .buttons .btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header id="site-header">
-    <h1>FV</h1>
-    <button class="hamburger" id="hamburger" aria-label="Menú">
+    <a class="logo" href="#top" aria-label="FV, Fernando Varela Roman, back to top">FV</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -500,134 +442,183 @@
     </nav>
   </header>
 
+  <main id="main">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="hero-text">
+      <div class="status"><span class="status-dot" aria-hidden="true"></span>Data Science Consultant at Grupo Salinas · Mexico City</div>
       <p class="hero-eyebrow">Data Engineer · Generative AI</p>
-      <h2>Fernando<br>Varela Roman</h2>
-      <div class="hero-divider"></div>
-      <h3>Reliable data, from source to production</h3>
-      <p>Data Engineer with 5+ years of experience building production ETL/ELT pipelines, data models, and data quality frameworks in banking and retail. Hands-on with Python, SQL, Apache Spark, and AWS. Currently automating accounting data workflows at Grupo Salinas with LLMs and multi-agent systems under strict data governance.</p>
+      <h1>Fernando<br>Varela Roman</h1>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="hero-tagline">Reliable data, from source to production.</p>
+      <p class="hero-summary">Data Engineer with 5+ years of experience building production ETL/ELT pipelines, data models, and data quality frameworks in banking and retail. Hands-on with Python, SQL, Apache Spark, and AWS. Currently automating accounting data workflows at Grupo Salinas with LLMs and multi-agent systems under strict data governance.</p>
       <div class="buttons">
-        <a href="#projects" class="view-work">View My Work</a>
-        <a href="#contact" class="btn-outline">Get In Touch</a>
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="CV_FernandoVarela_DataEngineer.pdf" class="btn btn-outline" download>Download CV</a>
       </div>
     </div>
     <div class="profile-section">
-      <img src="foto.jpg" alt="Fernando Varela Roman">
+      <img src="foto.jpg" alt="Portrait of Fernando Varela Roman" width="1260" height="685" fetchpriority="high">
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
+  <!-- MÉTRICAS -->
+  <section class="metrics" aria-label="Highlights">
+    <div class="metrics-inner">
+      <div class="reveal"><div class="metric-num">5+</div><div class="metric-label">years building data pipelines in banking and retail</div></div>
+      <div class="reveal"><div class="metric-num">1,274</div><div class="metric-label">records in a single accounting release, matched exactly to source</div></div>
+      <div class="reveal"><div class="metric-num">250+</div><div class="metric-label">data inconsistencies surfaced on an automated audit's first run</div></div>
+      <div class="reveal"><div class="metric-num">5</div><div class="metric-label">lending products monitored through AWS ETL/ELT pipelines</div></div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="projects" class="block">
     <h2 class="section-title">Selected Work</h2>
     <p class="section-sub">Projects</p>
+
+    <p class="group-label">Professional</p>
     <div class="projects-grid">
+      <article class="project-card reveal">
+        <p class="card-org">Grupo Salinas · 2026</p>
+        <h3>LLM-Powered SQL Deployment Platform</h3>
+        <p>Internal platform that converts business requirements into SQL deployment scripts, drawing on a library of reusable patterns for accounting data changes.</p>
+        <p class="impact">Reproduced expert results in blind tests, with a 100% record match in one case.</p>
+        <div class="tags"><span>LLMs</span><span>Python</span><span>HTML/JS</span><span>SQL</span></div>
+      </article>
 
-      <div class="project-card" onclick="openModal('modal1')">
+      <article class="project-card reveal">
+        <p class="card-org">Grupo Salinas · 2026</p>
+        <h3>Multi-Agent AI System with Governed Data Access</h3>
+        <p>Agents for database querying, Excel ingestion, and adversarial review, running on a read-only data access layer with SELECT-only production rules.</p>
+        <p class="impact">Lowered cost per task and added a pre-release quality gate.</p>
+        <div class="tags"><span>AI Agents</span><span>Multi-Agent</span><span>Data Governance</span><span>MySQL/MariaDB</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <p class="card-org">Grupo Salinas · 2026</p>
+        <h3>Automated Data Quality Audit</h3>
+        <p>Python and SQL audit that profiles the accounting configuration database and generates production-ready correction scripts.</p>
+        <p class="impact">Surfaced 250+ inconsistencies on its first run.</p>
+        <div class="tags"><span>Data Quality</span><span>Python</span><span>SQL</span><span>MySQL/MariaDB</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <p class="card-org">Banregio · 2025–2026</p>
+        <h3>Credit Origination Anomaly Alerting</h3>
+        <p>Production alerting system on SageMaker and Redshift that flags anomalies in credit card originations.</p>
+        <p class="impact">4 statistical detection methods with empirically calibrated thresholds.</p>
+        <div class="tags"><span>AWS</span><span>SageMaker</span><span>Redshift</span><span>Python</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <p class="card-org">Banregio · 2025–2026</p>
+        <h3>Model Release Validation Pipeline</h3>
+        <p>Python pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level.</p>
+        <p class="impact">The quality gate for every model release.</p>
+        <div class="tags"><span>Python</span><span>S3</span><span>Parquet</span><span>Reconciliation</span></div>
+      </article>
+    </div>
+
+    <p class="group-label">Academic &amp; Public Sector</p>
+    <div class="projects-grid">
+      <article class="project-card reveal">
+        <p class="card-org">Secretaría de Igualdad e Inclusión · 2025</p>
         <h3>Digital Transformation for Social Investment Management</h3>
-        <p>Optimizing the social investment process for the Secretaría de Igualdad e Inclusión in Nuevo León. Improved operational efficiency, data-driven decision-making, and transparency in public resource allocation for CSOs.</p>
-        <div class="tags">
-          <span>API Integration</span><span>Machine Learning</span><span>JavaScript</span>
-          <span>Google Apps Script</span><span>Python</span><span>Scikit-learn</span>
-          <span>Looker Studio</span><span>GCP</span>
-        </div>
-        <a href="#modal1" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal1')">View Project →</a>
-      </div>
+        <p>Optimized the social investment process for the Secretaría de Igualdad e Inclusión in Nuevo León, improving efficiency, data-driven decisions, and transparency in public resource allocation for CSOs.</p>
+        <div class="tags"><span>API Integration</span><span>Machine Learning</span><span>Apps Script</span><span>Looker Studio</span><span>GCP</span></div>
+        <button class="card-open" type="button" data-dialog="modal1" aria-label="View project: Digital Transformation for Social Investment Management">View Project →</button>
+      </article>
 
-      <div class="project-card" onclick="openModal('modal2')">
+      <article class="project-card reveal">
+        <p class="card-org">Tecnológico de Monterrey · 2023</p>
         <h3>Deep Learning for Fashion Image Classification</h3>
-        <p>Comparative study of CNN vs Feedforward Networks on Fashion MNIST. CNN achieved 92.1% accuracy with superior generalization. Built with TensorFlow/Keras with hyperparameter tuning and performance evaluation.</p>
-        <div class="tags">
-          <span>Deep Learning</span><span>TensorFlow</span><span>CNN</span>
-          <span>Fashion MNIST</span><span>Python</span><span>Hyperparameter Tuning</span>
-        </div>
-        <a href="#modal2" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal2')">View Project →</a>
-      </div>
+        <p>Comparative study of CNN vs. feedforward networks on Fashion MNIST. The CNN reached 92.1% accuracy with better generalization.</p>
+        <div class="tags"><span>Deep Learning</span><span>TensorFlow</span><span>CNN</span><span>Python</span></div>
+        <button class="card-open" type="button" data-dialog="modal2" aria-label="View project: Deep Learning for Fashion Image Classification">View Project →</button>
+      </article>
 
-      <div class="project-card" onclick="openModal('modal3')">
-        <h3>NLP Classifier for Industrial Fault Reports — Ternium</h3>
-        <p>NLP pipeline to classify failure reports in Ternium's maintenance data using TF-IDF and supervised models (Random Forest, Naive Bayes, SVM). Final model reached 61% accuracy on 64,000+ entries.</p>
-        <div class="tags">
-          <span>NLP</span><span>TF-IDF</span><span>Random Forest</span>
-          <span>Scikit-learn</span><span>SVM</span><span>GridSearchCV</span>
-        </div>
-        <a href="#modal3" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal3')">View Project →</a>
-      </div>
-
+      <article class="project-card reveal">
+        <span class="badge">Recognized by Ternium</span>
+        <p class="card-org">Ternium × Tecnológico de Monterrey · 2023</p>
+        <h3>NLP Classifier for Industrial Fault Reports</h3>
+        <p>NLP pipeline that classifies failure reports in Ternium's maintenance data using TF-IDF and supervised models, trained on 64,000+ entries.</p>
+        <div class="tags"><span>NLP</span><span>TF-IDF</span><span>Random Forest</span><span>Scikit-learn</span></div>
+        <button class="card-open" type="button" data-dialog="modal3" aria-label="View project: NLP Classifier for Industrial Fault Reports">View Project →</button>
+      </article>
     </div>
   </section>
 
-  <!-- MODALS -->
-  <div id="modal1" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal1')">&times;</span>
-      <h2>Digital Transformation for Social Investment Management</h2>
-      <p style="color:#6b6560; font-size:0.82rem;">Feb 2025 – Apr 2025 · Secretaría de Igualdad e Inclusión · Nuevo León</p>
-      <img src="1.png" alt="Social investment management dashboard" />
-      <h4>1. Data Integration and Automation</h4>
+  <!-- MODALES -->
+  <dialog id="modal1" aria-labelledby="modal1-title">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <div class="dialog-body">
+      <h2 id="modal1-title">Digital Transformation for Social Investment Management</h2>
+      <p class="dialog-meta">Feb 2025 – Apr 2025 · Secretaría de Igualdad e Inclusión · Nuevo León</p>
+      <img src="1.webp" alt="Looker Studio dashboard with CSO invoice and spending metrics" width="1400" height="1033" loading="lazy">
+      <h3>1. Data Integration and Automation</h3>
       <p>A custom API was developed using Google Apps Script (JavaScript) to automate the ingestion of application data from CognitoForms into Google Sheets. This eliminated manual transfer steps and streamlined batch processing with minimal human intervention.</p>
-      <h4>2. AI-Based Evaluation Models</h4>
+      <h3>2. AI-Based Evaluation Models</h3>
       <p>NLP techniques were used to convert textual responses from CSOs into structured data. The evaluation system leveraged <em>Naive Bayes</em>, <em>Random Forest</em>, and <em>KNN</em> models to score applications on a 1–7 scale, deployed via Google Cloud APIs and automated with Python.</p>
-      <h4>3. Interactive Visualization Dashboard</h4>
+      <h3>3. Interactive Visualization Dashboard</h3>
       <p>A dynamic dashboard was built in Looker Studio to visualize CSO financial data from Google Sheets, populated via Google Forms. It enables real-time filtering, trend analysis, and improves transparency in fund management.</p>
-      <h4>4. Sustainable Digital Infrastructure</h4>
+      <h3>4. Sustainable Digital Infrastructure</h3>
       <p>The project retained the Google ecosystem (Forms, Sheets, Looker Studio, Apps Script) instead of migrating to AWS/Azure, ensuring low learning curves and ease of adoption for public-sector staff.</p>
-      <h4>5. Alignment with UN SDGs</h4>
+      <h3>5. Alignment with UN SDGs</h3>
       <p>Supports <strong>SDG 16</strong> (transparency), <strong>SDG 17</strong> (partnerships), <strong>SDG 10</strong> (reducing inequality), and <strong>SDG 9</strong> (digital innovation).</p>
     </div>
-  </div>
+  </dialog>
 
-  <div id="modal2" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal2')">&times;</span>
-      <h2>Deep Learning for Fashion Image Classification</h2>
-      <p style="color:#6b6560; font-size:0.82rem;">Jan 2023 – Mar 2023 · Tecnológico de Monterrey</p>
-      <img src="2.png" alt="CNN vs feedforward network results on Fashion MNIST" />
-      <h4>1. Project Scope</h4>
-      <p>Supervised image classification of clothing items from <strong>Fashion MNIST</strong> using a CNN and a Fully Connected Feedforward Network. Goal: compare performance across accuracy, generalization, and computational efficiency.</p>
-      <h4>2. CNN Architecture and Training</h4>
-      <p>Implemented with TensorFlow Keras. Architecture: conv layers (ReLU), max pooling, dropout, dense output (softmax). Trained 100 epochs with Adam optimizer and learning rate scheduler. Final test accuracy: <strong>92.1%</strong>.</p>
-      <h4>3. Feedforward Network ("TrendyNet")</h4>
+  <dialog id="modal2" aria-labelledby="modal2-title">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <div class="dialog-body">
+      <h2 id="modal2-title">Deep Learning for Fashion Image Classification</h2>
+      <p class="dialog-meta">Jan 2023 – Mar 2023 · Tecnológico de Monterrey</p>
+      <img src="2.webp" alt="Sample grid of Fashion MNIST clothing images with class labels" width="736" height="726" loading="lazy">
+      <h3>1. Project Scope</h3>
+      <p>Supervised image classification of clothing items from <strong>Fashion MNIST</strong> using a CNN and a fully connected feedforward network. Goal: compare performance across accuracy, generalization, and computational efficiency.</p>
+      <h3>2. CNN Architecture and Training</h3>
+      <p>Implemented with TensorFlow Keras. Architecture: conv layers (ReLU), max pooling, dropout, dense output (softmax). Trained 100 epochs with the Adam optimizer and a learning rate scheduler. Final test accuracy: <strong>92.1%</strong>.</p>
+      <h3>3. Feedforward Network ("TrendyNet")</h3>
       <p>Multiple dense layers with ReLU activations and dropout. Faster to train (3m 39s vs 10m 42s) but lower accuracy at <strong>87.8%</strong> with higher validation variance.</p>
-      <h4>4. Key Takeaways</h4>
-      <p>CNN consistently outperforms on complex classes. Project reinforced: architecture selection, regularization with dropout/L2, data normalization, and learning rate scheduling.</p>
+      <h3>4. Key Takeaways</h3>
+      <p>The CNN consistently outperforms on complex classes. The project reinforced architecture selection, regularization with dropout/L2, data normalization, and learning rate scheduling.</p>
     </div>
-  </div>
+  </dialog>
 
-  <div id="modal3" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal3')">&times;</span>
-      <h2>NLP Classifier for Industrial Fault Reports — Ternium</h2>
-      <p style="color:#6b6560; font-size:0.82rem;">Jan 2023 – Aug 2023 · Tecnológico de Monterrey</p>
-      <img src="3.png" alt="Ternium fault report classifier results" />
-      <h4>1. Project Scope</h4>
+  <dialog id="modal3" aria-labelledby="modal3-title">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <div class="dialog-body">
+      <h2 id="modal3-title">NLP Classifier for Industrial Fault Reports — Ternium</h2>
+      <p class="dialog-meta">Jan 2023 – Aug 2023 · Tecnológico de Monterrey</p>
+      <img src="3.webp" alt="Ternium Innovation and Technology Recognition awarded to Fernando Varela Roman" width="1400" height="1036" loading="lazy">
+      <h3>1. Project Scope</h3>
       <p>Automated classification of industrial maintenance records by applying supervised ML to unstructured text. Objective: generate structured labels ("Symptom" and "Cause") from Ternium's fault report database.</p>
-      <h4>2. Data Preparation</h4>
+      <h3>2. Data Preparation</h3>
       <p>Raw dataset of 64,000+ entries cleaned and standardized: lowercase conversion, accent/punctuation removal, stopword elimination (NLTK), and duplicate removal. Key fields tokenized for feature extraction.</p>
-      <h4>3. Model Pipeline</h4>
-      <p>TF-IDF vectorization + Scikit-learn pipelines with Random Forest, Naive Bayes, KNN, SVM, Logistic Regression. Hyperparameters optimized with GridSearchCV.</p>
-      <h4>4. Results and Impact</h4>
-      <p>Random Forest yielded highest accuracy at <strong>61%</strong>. Enables faster interpretation of failure reports, reduces manual labeling, and supports preventive maintenance planning. Aligned with <strong>SDG 9</strong> and <strong>SDG 12</strong>.</p>
+      <h3>3. Model Pipeline</h3>
+      <p>TF-IDF vectorization + Scikit-learn pipelines with Random Forest, Naive Bayes, KNN, SVM, and Logistic Regression. Hyperparameters optimized with GridSearchCV.</p>
+      <h3>4. Results and Impact</h3>
+      <p>Random Forest yielded the highest accuracy at <strong>61%</strong>. Enables faster interpretation of failure reports, reduces manual labeling, and supports preventive maintenance planning. Aligned with <strong>SDG 9</strong> and <strong>SDG 12</strong>.</p>
     </div>
-  </div>
+  </dialog>
 
   <!-- SKILLS -->
-  <section id="skills">
+  <section id="skills" class="block">
     <h2 class="section-title">Technical Skills</h2>
     <p class="section-sub">Expertise</p>
     <div class="skills-grid">
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <h3>Data Engineering</h3>
         <ul>
           <li>ETL/ELT Processes</li>
           <li>Data Modeling &amp; Warehouse Design</li>
-          <li>Lakehouse &amp; Distributed Processing</li>
+          <li>Lakehouse Concepts &amp; Distributed Processing</li>
           <li>Pipeline Orchestration &amp; Monitoring</li>
           <li>Data Quality, Reconciliation &amp; Lineage</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <h3>Generative AI</h3>
         <ul>
           <li>LLMs</li>
@@ -637,7 +628,7 @@
           <li>Machine Learning</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <h3>Languages &amp; Tools</h3>
         <ul>
           <li>Python (pandas, PySpark, NumPy, scikit-learn)</li>
@@ -647,7 +638,7 @@
           <li>Git · Docker · Kubernetes</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <h3>Cloud Platforms</h3>
         <ul>
           <li>AWS: Redshift, S3, Glue, Athena</li>
@@ -660,130 +651,161 @@
     <p class="languages-note">Spanish (Native) · English (C2)</p>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
+  <!-- EXPERIENCIA -->
+  <section id="experience" class="block">
     <h2 class="section-title">Work Experience</h2>
     <p class="section-sub">Career</p>
+    <div class="timeline">
+      <article class="exp-card current reveal">
+        <div class="exp-head"><h3>Data Science Consultant</h3><span class="exp-date">Aug 2026 – Present</span></div>
+        <p class="exp-meta">Grupo Salinas · Mexico City, MX</p>
+        <ul>
+          <li>Deliver high-impact accounting data changes to production (instant payments, commissions, cashback, tax deductions) through a standardized SQL setup, rollback, and validation framework, matching source data exactly on every release, including a 1,274-record deployment.</li>
+          <li>Built an automated data quality audit in Python and SQL that profiles the accounting configuration database (MySQL/MariaDB), surfacing 250+ inconsistencies on its first run and generating production-ready correction scripts.</li>
+          <li>Architected an internal LLM-powered platform (Python, HTML/JS) that converts business requirements into SQL deployment scripts from a library of reusable patterns, reproducing expert results in blind tests (100% record match in one case).</li>
+          <li>Designed a multi-agent AI system (database querying, Excel ingestion, adversarial review) on a governed read-only data access layer with SELECT-only production rules, lowering cost per task and adding a pre-release quality gate.</li>
+        </ul>
+      </article>
 
-    <div class="exp-card">
-      <h3><i class="fas fa-robot" style="margin-right:10px; color:var(--accent);"></i>Data Science Consultant</h3>
-      <p class="exp-meta">Grupo Salinas · Aug 2026 – Present · Mexico City, MX</p>
-      <ul>
-        <li>Deliver high-impact accounting data changes to production (instant payments, commissions, cashback, tax deductions) through a standardized SQL setup, rollback, and validation framework, matching source data exactly on every release, including a 1,274-record deployment.</li>
-        <li>Built an automated data quality audit in Python and SQL that profiles the accounting configuration database (MySQL/MariaDB), surfacing 250+ inconsistencies on its first run and generating production-ready correction scripts.</li>
-        <li>Architected an internal LLM-powered platform (Python, HTML/JS) that converts business requirements into SQL deployment scripts from a library of reusable patterns, reproducing expert results in blind tests (100% record match in one case).</li>
-        <li>Designed a multi-agent AI system (database querying, Excel ingestion, adversarial review) on a governed read-only data access layer with SELECT-only production rules, lowering cost per task and adding a pre-release quality gate.</li>
-      </ul>
-    </div>
+      <article class="exp-card reveal">
+        <div class="exp-head"><h3>Data Science Coordinator – Risk Intelligence</h3><span class="exp-date">Aug 2025 – Aug 2026</span></div>
+        <p class="exp-meta">Banregio · Monterrey, NL</p>
+        <ul>
+          <li>Built and optimized ETL/ELT pipelines on AWS (Redshift, S3, Glue, Athena, Lambda) with advanced multi-CTE SQL, powering credit origination monitoring across 5 lending products (credit cards, auto, personal, SME, fintech).</li>
+          <li>Designed a production alerting system on SageMaker and Redshift with 4 statistical detection methods and empirically calibrated thresholds to flag anomalies in credit card originations.</li>
+          <li>Engineered a Python validation pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level, serving as the quality gate for every model release.</li>
+          <li>Authored data dictionaries and policy-engine variable mappings adopted as the cross-team standard; deployed gradient boosting and GLM models to production with Docker-based reproducible execution.</li>
+        </ul>
+      </article>
 
-    <div class="exp-card">
-      <h3><i class="fas fa-database" style="margin-right:10px; color:var(--accent);"></i>Data Science Coordinator – Risk Intelligence</h3>
-      <p class="exp-meta">Banregio · Aug 2025 – Aug 2026 · Monterrey, NL</p>
-      <ul>
-        <li>Built and optimized ETL/ELT pipelines on AWS (Redshift, S3, Glue, Athena, Lambda) with advanced multi-CTE SQL, powering credit origination monitoring across 5 lending products (credit cards, auto, personal, SME, fintech).</li>
-        <li>Designed a production alerting system on SageMaker and Redshift with 4 statistical detection methods and empirically calibrated thresholds to flag anomalies in credit card originations.</li>
-        <li>Engineered a Python validation pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level, serving as the quality gate for every model release.</li>
-        <li>Authored data dictionaries and policy-engine variable mappings adopted as the cross-team standard; deployed gradient boosting and GLM models to production with Docker-based reproducible execution.</li>
-      </ul>
-    </div>
+      <article class="exp-card reveal">
+        <div class="exp-head"><h3>Business Development Analyst</h3><span class="exp-date">Aug 2024 – Dec 2024</span></div>
+        <p class="exp-meta">London Consulting Group · Monterrey, NL</p>
+        <ul>
+          <li>Automated CRM data workflows (deduplication, cleansing, enrichment, scheduled reporting), eliminating manual processing, and built Power BI data models with custom DAX for sales-pipeline and revenue analytics.</li>
+        </ul>
+      </article>
 
-    <div class="exp-card">
-      <h3><i class="fas fa-chart-line" style="margin-right:10px; color:var(--accent);"></i>Business Development Analyst</h3>
-      <p class="exp-meta">London Consulting Group · Aug 2024 – Dec 2024 · Monterrey, NL</p>
-      <ul>
-        <li>Automated CRM data workflows (deduplication, cleansing, enrichment, scheduled reporting), eliminating manual processing, and built Power BI data models with custom DAX for sales-pipeline and revenue analytics.</li>
-      </ul>
-    </div>
+      <article class="exp-card reveal">
+        <div class="exp-head"><h3>IT Cybersecurity Analyst</h3><span class="exp-date">Aug 2023 – Dec 2023</span></div>
+        <p class="exp-meta">FEMSA · Monterrey, NL</p>
+        <ul>
+          <li>Analyzed and triaged security alerts across distributed enterprise systems using data-driven anomaly detection, coordinating incident response with cross-functional technical teams.</li>
+        </ul>
+      </article>
 
-    <div class="exp-card">
-      <h3><i class="fas fa-shield-alt" style="margin-right:10px; color:var(--accent);"></i>IT Cybersecurity Analyst</h3>
-      <p class="exp-meta">FEMSA · Aug 2023 – Dec 2023 · Monterrey, NL</p>
-      <ul>
-        <li>Analyzed and triaged security alerts across distributed enterprise systems using data-driven anomaly detection, coordinating incident response with cross-functional technical teams.</li>
-      </ul>
-    </div>
-
-    <div class="exp-card">
-      <h3><i class="fas fa-boxes" style="margin-right:10px; color:var(--accent);"></i>Data and Analytics Coordinator</h3>
-      <p class="exp-meta">Impulsora del Sur · Aug 2019 – Jun 2022 · Mexico City, MX</p>
-      <ul>
-        <li>Replaced manual reporting with scheduled, reproducible Python and SQL ETL jobs over MySQL, covering the full lifecycle from ingestion to executive reporting.</li>
-        <li>Built customer segmentation and demand forecasting models and financial reports supporting monthly executive budget reviews.</li>
-      </ul>
+      <article class="exp-card reveal">
+        <div class="exp-head"><h3>Data and Analytics Coordinator</h3><span class="exp-date">Aug 2019 – Jun 2022</span></div>
+        <p class="exp-meta">Impulsora del Sur · Mexico City, MX</p>
+        <ul>
+          <li>Replaced manual reporting with scheduled, reproducible Python and SQL ETL jobs over MySQL, covering the full lifecycle from ingestion to executive reporting.</li>
+          <li>Built customer segmentation and demand forecasting models and financial reports supporting monthly executive budget reviews.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
+  <!-- EDUCACIÓN -->
+  <section id="education" class="block">
     <h2 class="section-title">Education</h2>
     <p class="section-sub">Background</p>
-    <div class="edu-card">
-      <h3>B.Sc. in Data Science and Mathematics</h3>
-      <p class="exp-meta">Tecnológico de Monterrey (ITESM) · 2021 – 2025 · Monterrey, NL</p>
-    </div>
-    <div class="edu-card">
-      <h3>Diploma in Economics and Finance</h3>
-      <p class="exp-meta">Tecnológico de Monterrey (ITESM) · 2024 · Monterrey, NL</p>
-    </div>
-    <div class="edu-card">
-      <h3>International Program in Argumentation and Debate</h3>
-      <p class="exp-meta">Anglo-American University · 2024 · Prague, Czech Republic</p>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <p class="edu-year">2021 – 2025</p>
+        <h3>B.Sc. in Data Science and Mathematics</h3>
+        <p>Tecnológico de Monterrey (ITESM) · Monterrey, NL</p>
+      </div>
+      <div class="edu-card reveal">
+        <p class="edu-year">2024</p>
+        <h3>Diploma in Economics and Finance</h3>
+        <p>Tecnológico de Monterrey (ITESM) · Monterrey, NL</p>
+      </div>
+      <div class="edu-card reveal">
+        <p class="edu-year">2024</p>
+        <h3>International Program in Argumentation and Debate</h3>
+        <p>Anglo-American University · Prague, Czech Republic</p>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Let's Connect</h2>
-    <p class="section-sub" style="margin-bottom:1.2rem;">Contact</p>
-    <p>Open to opportunities in data engineering and generative AI. I enjoy building reliable, scalable data platforms that teams can trust in production. Let's build something meaningful together.</p>
-    <a href="CV_FernandoVarela_DataEngineer.pdf" download class="btn-cv">Download CV</a>
+  <!-- CONTACTO -->
+  <section id="contact" class="block">
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-sub">Contact</p>
+    <p class="contact-text">Open to opportunities in data engineering and generative AI. I enjoy building reliable, scalable data platforms that teams can trust in production. Let's build something meaningful together.</p>
+    <a class="contact-email" href="mailto:fvr2808@gmail.com">fvr2808@gmail.com</a>
+    <div>
+      <a href="CV_FernandoVarela_DataEngineer.pdf" download class="btn btn-primary">Download CV</a>
+    </div>
     <div class="social-row">
-      <a href="https://www.linkedin.com/in/nandovr12345/" target="_blank" class="social-icon">
-        <img src="linkedin.png" alt="LinkedIn" style="width:26px; height:26px;">
+      <a href="https://www.linkedin.com/in/nandovr12345/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.850-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
       </a>
-      <a href="https://github.com/varefer" target="_blank" class="social-icon">
-        <img src="github.png" alt="GitHub" style="width:38px; height:22px;">
+      <a href="https://github.com/varefer" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.800 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
       </a>
-      <a href="mailto:fvr2808@gmail.com" class="social-icon">
-        <img src="email.png" alt="Email" style="width:30px; height:26px;">
+      <a href="mailto:fvr2808@gmail.com" class="social-icon" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
       </a>
     </div>
-    <p class="footer-note">© <span id="year">2026</span> Fernando Varela Roman · Made with <span style="color:var(--accent)">❤</span> and a lot of <span style="color:var(--accent)">☕</span></p>
   </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Fernando Varela Roman · Built with care and a lot of coffee</footer>
 
   <script>
-    function openModal(id) {
-      document.getElementById(id).style.display = 'block';
-      document.body.style.overflow = 'hidden';
+    // ----- Modales (dialog nativo: Escape y foco los maneja el navegador) -----
+    function openDialog(id) {
+      const d = document.getElementById(id);
+      if (!d) return;
+      d.showModal();
+      document.body.classList.add('modal-open');
     }
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-      document.body.style.overflow = '';
-    }
-    // Cerrar con clic fuera del contenido o con Escape
-    document.querySelectorAll('.modal').forEach(m => {
-      m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    document.querySelectorAll('[data-dialog]').forEach(btn => {
+      btn.addEventListener('click', () => openDialog(btn.dataset.dialog));
     });
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      document.querySelectorAll('.modal').forEach(m => {
-        if (m.style.display === 'block') closeModal(m.id);
-      });
+    document.querySelectorAll('dialog').forEach(d => {
+      d.querySelector('.close').addEventListener('click', () => d.close());
+      d.addEventListener('click', e => { if (e.target === d) d.close(); }); // clic en el fondo
+      d.addEventListener('close', () => document.body.classList.remove('modal-open'));
     });
-    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ----- Menú móvil -----
     const hamburger = document.getElementById('hamburger');
     const mainNav = document.getElementById('main-nav');
     const siteHeader = document.getElementById('site-header');
-    hamburger.addEventListener('click', () => {
-      mainNav.classList.toggle('open');
-      siteHeader.classList.toggle('nav-open');
-    });
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        siteHeader.classList.remove('nav-open');
+    function setMenu(open) {
+      mainNav.classList.toggle('open', open);
+      siteHeader.classList.toggle('nav-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    hamburger.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // ----- Enlace activo en el menú según la sección visible -----
+    const links = [...mainNav.querySelectorAll('a')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
       });
-    });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+    spy.observe(document.getElementById('top')); // en la portada ningún enlace queda activo
+
+    // ----- Aparición suave al hacer scroll -----
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); revealObs.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
