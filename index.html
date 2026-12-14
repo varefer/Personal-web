@@ -102,7 +102,7 @@
       background: var(--bg-deep);
       gap: 3rem;
     }
-    .hero-text { max-width: 52%; }
+    .hero-text { flex: 1 1 360px; min-width: 0; max-width: 560px; }
     .hero-eyebrow {
       font-size: 0.78rem;
       letter-spacing: 0.2em;
@@ -159,34 +159,19 @@
     /* ===== FOTO + TAGS ===== */
     .profile-section {
       position: relative;
-      flex-shrink: 0;
+      flex: 1 1 400px;
+      max-width: 600px;
+      min-width: 0;
     }
     .profile-section img {
-      border-radius: 4px;
-      width: 340px;
-      height: 400px;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1260 / 685;
       object-fit: cover;
-      object-position: 55% center;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      filter: grayscale(20%) contrast(1.05);
     }
-    .tag {
-      position: absolute;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.75rem;
-      border-radius: 3px;
-      font-size: 0.72rem;
-      color: var(--accent);
-      white-space: nowrap;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .tag.swift  { top: -14px; left: 12%; }
-    .tag.ml     { top: 38%;   left: -56px; }
-    .tag.ai     { bottom: -14px; left: 30%; }
-    .tag.python { top: -14px; right: 10%; }
-    .tag.sql    { bottom: -14px; right: 22%; }
 
     /* ===== SECTION TITLES ===== */
     .section-title {
@@ -481,9 +466,7 @@
       .hero-divider { margin: 0 auto 1.6rem auto; }
       .buttons { justify-content: center; }
 
-      .profile-section { width: 240px; }
-      .profile-section img { width: 240px; height: 290px; }
-      .tag { display: none; }
+      .profile-section { flex: none; width: 100%; max-width: 560px; }
 
       .project-card, .skill-card { width: 100% !important; max-width: 100% !important; }
       .exp-card, .edu-card { margin-left: 0 !important; margin-right: 0 !important; }
@@ -532,11 +515,6 @@
     </div>
     <div class="profile-section">
       <img src="foto.jpg" alt="Fernando Varela Roman">
-      <div class="tag swift">AWS</div>
-      <div class="tag ml">Spark</div>
-      <div class="tag ai">GenAI</div>
-      <div class="tag python">Python</div>
-      <div class="tag sql">SQL</div>
     </div>
   </section>
 
@@ -760,7 +738,7 @@
     <p>Open to opportunities in data engineering and generative AI. I enjoy building reliable, scalable data platforms that teams can trust in production. Let's build something meaningful together.</p>
     <a href="CV_FernandoVarela_DataEngineer.pdf" download class="btn-cv">Download CV</a>
     <div class="social-row">
-      <a href="https://www.linkedin.com/in/fernando-varela-roman-444290279/" target="_blank" class="social-icon">
+      <a href="https://www.linkedin.com/in/nandovr12345/" target="_blank" class="social-icon">
         <img src="linkedin.png" alt="LinkedIn" style="width:26px; height:26px;">
       </a>
       <a href="https://github.com/varefer" target="_blank" class="social-icon">
