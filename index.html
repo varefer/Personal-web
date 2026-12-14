@@ -177,22 +177,6 @@
       border-radius: 4px; border: 1px solid var(--border);
     }
 
-    /* ===== MÉTRICAS ===== */
-    .metrics {
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: var(--bg-mid);
-    }
-    .metrics-inner {
-      max-width: 1200px; margin: 0 auto; padding: 2.2rem 2.5rem;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-    }
-    .metric-num {
-      font-family: 'Playfair Display', serif; font-size: 2.3rem; color: var(--accent);
-      line-height: 1; margin-bottom: 0.6rem;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    .metric-label { color: var(--text-mid); font-size: 0.85rem; line-height: 1.45; }
-
     /* ===== SECCIONES ===== */
     section.block { padding: 6rem 2.5rem; }
     .section-title {
@@ -373,7 +357,6 @@
     @media (max-width: 960px) {
       .hero { padding: 3.5rem 2.5rem; }
       .hero-text h1 { font-size: 2.7rem; }
-      .metrics-inner { grid-template-columns: repeat(2, 1fr); }
       .edu-grid { grid-template-columns: 1fr; max-width: 640px; }
     }
     @media (max-width: 768px) {
@@ -402,8 +385,6 @@
       .profile-section { flex: none; width: 100%; max-width: 560px; }
       .profile-section::before { display: none; }
 
-      .metrics-inner { padding: 2rem 1.2rem; gap: 1.6rem 1.2rem; }
-      .metric-num { font-size: 1.9rem; }
       section.block { padding: 4.5rem 1.2rem; }
       .projects-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr; }
@@ -456,15 +437,6 @@
     </div>
   </section>
 
-  <!-- MÉTRICAS -->
-  <section class="metrics" aria-label="Highlights">
-    <div class="metrics-inner">
-      <div class="reveal"><div class="metric-num">5+</div><div class="metric-label">years building data pipelines in banking and retail</div></div>
-      <div class="reveal"><div class="metric-num">1,274</div><div class="metric-label">records in a single accounting release, matched exactly to source</div></div>
-      <div class="reveal"><div class="metric-num">250+</div><div class="metric-label">data inconsistencies surfaced on an automated audit's first run</div></div>
-      <div class="reveal"><div class="metric-num">5</div><div class="metric-label">lending products monitored through AWS ETL/ELT pipelines</div></div>
-    </div>
-  </section>
 
   <!-- PROYECTOS -->
   <section id="projects" class="block">
