@@ -58,7 +58,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); }
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--bg-deep);
@@ -128,21 +128,6 @@
       max-width: 1400px; margin: 0 auto;
     }
     .hero-text { flex: 1 1 360px; min-width: 0; max-width: 580px; }
-    .status {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      font-size: 0.78rem; color: var(--text-mid);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 0.35rem 0.9rem; margin-bottom: 1.6rem;
-    }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(201,169,110,0.6); animation: pulse 2.4s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(201,169,110,0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(201,169,110,0); }
-      100% { box-shadow: 0 0 0 0 rgba(201,169,110,0); }
-    }
     .hero-eyebrow {
       font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--accent); margin: 0 0 1rem 0;
@@ -310,6 +295,10 @@
     .exp-card ul { color: var(--text-mid); line-height: 1.8; font-size: 0.9rem; padding-left: 1.1rem; margin: 0; }
     .exp-card li + li { margin-top: 0.35rem; }
     .exp-card li::marker { color: var(--accent); }
+    .exp-related { margin: 1rem 0 0 0; font-size: 0.82rem; color: var(--text-lo); }
+    .exp-related a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .exp-related a:hover { border-color: var(--accent); }
+    .project-card:target { border-color: var(--accent); }
 
     /* ===== EDUCACIÓN ===== */
     #education { background-color: var(--bg-deep); }
@@ -346,7 +335,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; translate: none; transition: none; }
-      .status-dot, dialog[open] { animation: none; }
+      dialog[open] { animation: none; }
       * { transition-duration: 0.01ms !important; }
     }
 
@@ -392,7 +381,6 @@
       .exp-card { padding: 1.4rem; }
       .exp-card::before { left: calc(-1.4rem + 1px); }
       .dialog-body { padding: 1.4rem; }
-      .status { font-size: 0.72rem; text-align: left; }
     }
     @media (max-width: 480px) {
       .hero-text h1 { font-size: 1.8rem; }
@@ -421,12 +409,11 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-text">
-      <div class="status"><span class="status-dot" aria-hidden="true"></span>Data Science Consultant at Grupo Salinas · Mexico City</div>
       <p class="hero-eyebrow">Data Engineer · Generative AI</p>
       <h1>Fernando<br>Varela Roman</h1>
       <div class="hero-divider" aria-hidden="true"></div>
       <p class="hero-tagline">Reliable data, from source to production.</p>
-      <p class="hero-summary">Data Engineer with 5+ years of experience building production ETL/ELT pipelines, data models, and data quality frameworks in banking and retail. Hands-on with Python, SQL, Apache Spark, and AWS. Currently automating accounting data workflows at Grupo Salinas with LLMs and multi-agent systems under strict data governance.</p>
+      <p class="hero-summary">Data Engineer with 5+ years of experience building production ETL/ELT pipelines, data models, and data quality frameworks in banking and retail. Currently automating accounting data workflows at Grupo Salinas with LLMs and multi-agent systems.</p>
       <div class="buttons">
         <a href="#projects" class="btn btn-primary">View My Work</a>
         <a href="CV_FernandoVarela_DataEngineer.pdf" class="btn btn-outline" download>Download CV</a>
@@ -445,7 +432,7 @@
 
     <p class="group-label">Professional</p>
     <div class="projects-grid">
-      <article class="project-card reveal">
+      <article class="project-card reveal" id="p-llm">
         <p class="card-org">Grupo Salinas · 2026</p>
         <h3>LLM-Powered SQL Deployment Platform</h3>
         <p>Internal platform that converts business requirements into SQL deployment scripts, drawing on a library of reusable patterns for accounting data changes.</p>
@@ -453,7 +440,7 @@
         <div class="tags"><span>LLMs</span><span>Python</span><span>HTML/JS</span><span>SQL</span></div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" id="p-agents">
         <p class="card-org">Grupo Salinas · 2026</p>
         <h3>Multi-Agent AI System with Governed Data Access</h3>
         <p>Agents for database querying, Excel ingestion, and adversarial review, running on a read-only data access layer with SELECT-only production rules.</p>
@@ -461,7 +448,7 @@
         <div class="tags"><span>AI Agents</span><span>Multi-Agent</span><span>Data Governance</span><span>MySQL/MariaDB</span></div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" id="p-audit">
         <p class="card-org">Grupo Salinas · 2026</p>
         <h3>Automated Data Quality Audit</h3>
         <p>Python and SQL audit that profiles the accounting configuration database and generates production-ready correction scripts.</p>
@@ -469,7 +456,7 @@
         <div class="tags"><span>Data Quality</span><span>Python</span><span>SQL</span><span>MySQL/MariaDB</span></div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" id="p-alerts">
         <p class="card-org">Banregio · 2025–2026</p>
         <h3>Credit Origination Anomaly Alerting</h3>
         <p>Production alerting system on SageMaker and Redshift that flags anomalies in credit card originations.</p>
@@ -477,7 +464,7 @@
         <div class="tags"><span>AWS</span><span>SageMaker</span><span>Redshift</span><span>Python</span></div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" id="p-validation">
         <p class="card-org">Banregio · 2025–2026</p>
         <h3>Model Release Validation Pipeline</h3>
         <p>Python pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level.</p>
@@ -530,8 +517,6 @@
       <p>A dynamic dashboard was built in Looker Studio to visualize CSO financial data from Google Sheets, populated via Google Forms. It enables real-time filtering, trend analysis, and improves transparency in fund management.</p>
       <h3>4. Sustainable Digital Infrastructure</h3>
       <p>The project retained the Google ecosystem (Forms, Sheets, Looker Studio, Apps Script) instead of migrating to AWS/Azure, ensuring low learning curves and ease of adoption for public-sector staff.</p>
-      <h3>5. Alignment with UN SDGs</h3>
-      <p>Supports <strong>SDG 16</strong> (transparency), <strong>SDG 17</strong> (partnerships), <strong>SDG 10</strong> (reducing inequality), and <strong>SDG 9</strong> (digital innovation).</p>
     </div>
   </dialog>
 
@@ -565,7 +550,7 @@
       <h3>3. Model Pipeline</h3>
       <p>TF-IDF vectorization + Scikit-learn pipelines with Random Forest, Naive Bayes, KNN, SVM, and Logistic Regression. Hyperparameters optimized with GridSearchCV.</p>
       <h3>4. Results and Impact</h3>
-      <p>Random Forest yielded the highest accuracy at <strong>61%</strong>. Enables faster interpretation of failure reports, reduces manual labeling, and supports preventive maintenance planning. Aligned with <strong>SDG 9</strong> and <strong>SDG 12</strong>.</p>
+      <p>Random Forest yielded the highest accuracy at <strong>61%</strong>. Enables faster interpretation of failure reports, reduces manual labeling, and supports preventive maintenance planning.</p>
     </div>
   </dialog>
 
@@ -627,10 +612,8 @@
         <p class="exp-meta">Grupo Salinas · Mexico City, MX</p>
         <ul>
           <li>Deliver high-impact accounting data changes to production (instant payments, commissions, cashback, tax deductions) through a standardized SQL setup, rollback, and validation framework, matching source data exactly on every release, including a 1,274-record deployment.</li>
-          <li>Built an automated data quality audit in Python and SQL that profiles the accounting configuration database (MySQL/MariaDB), surfacing 250+ inconsistencies on its first run and generating production-ready correction scripts.</li>
-          <li>Architected an internal LLM-powered platform (Python, HTML/JS) that converts business requirements into SQL deployment scripts from a library of reusable patterns, reproducing expert results in blind tests (100% record match in one case).</li>
-          <li>Designed a multi-agent AI system (database querying, Excel ingestion, adversarial review) on a governed read-only data access layer with SELECT-only production rules, lowering cost per task and adding a pre-release quality gate.</li>
         </ul>
+        <p class="exp-related">Also led: <a href="#p-llm">LLM-powered SQL platform</a> · <a href="#p-agents">Multi-agent AI system</a> · <a href="#p-audit">Data quality audit</a></p>
       </article>
 
       <article class="exp-card reveal">
@@ -638,10 +621,9 @@
         <p class="exp-meta">Banregio · Monterrey, NL</p>
         <ul>
           <li>Built and optimized ETL/ELT pipelines on AWS (Redshift, S3, Glue, Athena, Lambda) with advanced multi-CTE SQL, powering credit origination monitoring across 5 lending products (credit cards, auto, personal, SME, fintech).</li>
-          <li>Designed a production alerting system on SageMaker and Redshift with 4 statistical detection methods and empirically calibrated thresholds to flag anomalies in credit card originations.</li>
-          <li>Engineered a Python validation pipeline that reconciles production model outputs (S3 Parquet) against development baselines at variable and row level, serving as the quality gate for every model release.</li>
           <li>Authored data dictionaries and policy-engine variable mappings adopted as the cross-team standard; deployed gradient boosting and GLM models to production with Docker-based reproducible execution.</li>
         </ul>
+        <p class="exp-related">Also led: <a href="#p-alerts">Origination anomaly alerting</a> · <a href="#p-validation">Model release validation</a></p>
       </article>
 
       <article class="exp-card reveal">
