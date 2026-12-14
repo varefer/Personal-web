@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fernando Varela Roman | Portfolio</title>
+  <meta name="description" content="Fernando Varela Roman: Data Scientist &amp; Developer. Machine learning, NLP, risk analytics and data visualization." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://varefer.github.io/Personal-web/" />
+  <meta property="og:title" content="Fernando Varela Roman | Portfolio" />
+  <meta property="og:description" content="Data Scientist &amp; Developer. Machine learning, NLP, risk analytics and data visualization." />
+  <meta property="og:image" content="https://varefer.github.io/Personal-web/foto.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230e0e0e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23c9a96e' text-anchor='middle'%3EFV%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -494,7 +502,7 @@
       </div>
     </div>
     <div class="profile-section">
-      <img src="foto.png" alt="Fernando Varela Roman">
+      <img src="foto.jpg" alt="Fernando Varela Roman">
       <div class="tag swift">Finance</div>
       <div class="tag ml">ML</div>
       <div class="tag ai">AI</div>
@@ -517,7 +525,7 @@
           <span>Google Apps Script</span><span>Python</span><span>Scikit-learn</span>
           <span>Looker Studio</span><span>GCP</span>
         </div>
-        <a href="#" onclick="event.stopPropagation(); openModal('modal1')">View Project →</a>
+        <a href="#modal1" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal1')">View Project →</a>
       </div>
 
       <div class="project-card" onclick="openModal('modal2')">
@@ -527,7 +535,7 @@
           <span>Deep Learning</span><span>TensorFlow</span><span>CNN</span>
           <span>Fashion MNIST</span><span>Python</span><span>Hyperparameter Tuning</span>
         </div>
-        <a href="#" onclick="event.stopPropagation(); openModal('modal2')">View Project →</a>
+        <a href="#modal2" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal2')">View Project →</a>
       </div>
 
       <div class="project-card" onclick="openModal('modal3')">
@@ -537,7 +545,7 @@
           <span>NLP</span><span>TF-IDF</span><span>Random Forest</span>
           <span>Scikit-learn</span><span>SVM</span><span>GridSearchCV</span>
         </div>
-        <a href="#" onclick="event.stopPropagation(); openModal('modal3')">View Project →</a>
+        <a href="#modal3" onclick="event.preventDefault(); event.stopPropagation(); openModal('modal3')">View Project →</a>
       </div>
 
     </div>
@@ -549,7 +557,7 @@
       <span class="close" onclick="closeModal('modal1')">&times;</span>
       <h2>Digital Transformation for Social Investment Management</h2>
       <p style="color:#6b6560; font-size:0.82rem;">Feb 2025 – Apr 2025 · Secretaría de Igualdad e Inclusión · Nuevo León</p>
-      <img src="1.png" />
+      <img src="1.png" alt="Social investment management dashboard" />
       <h4>1. Data Integration and Automation</h4>
       <p>A custom API was developed using Google Apps Script (JavaScript) to automate the ingestion of application data from CognitoForms into Google Sheets. This eliminated manual transfer steps and streamlined batch processing with minimal human intervention.</p>
       <h4>2. AI-Based Evaluation Models</h4>
@@ -568,7 +576,7 @@
       <span class="close" onclick="closeModal('modal2')">&times;</span>
       <h2>Deep Learning for Fashion Image Classification</h2>
       <p style="color:#6b6560; font-size:0.82rem;">Jan 2023 – Mar 2023 · Tecnológico de Monterrey</p>
-      <img src="2.png" />
+      <img src="2.png" alt="CNN vs feedforward network results on Fashion MNIST" />
       <h4>1. Project Scope</h4>
       <p>Supervised image classification of clothing items from <strong>Fashion MNIST</strong> using a CNN and a Fully Connected Feedforward Network. Goal: compare performance across accuracy, generalization, and computational efficiency.</p>
       <h4>2. CNN Architecture and Training</h4>
@@ -585,7 +593,7 @@
       <span class="close" onclick="closeModal('modal3')">&times;</span>
       <h2>NLP Classifier for Industrial Fault Reports — Ternium</h2>
       <p style="color:#6b6560; font-size:0.82rem;">Jan 2023 – Aug 2023 · Tecnológico de Monterrey</p>
-      <img src="3.png" />
+      <img src="3.png" alt="Ternium fault report classifier results" />
       <h4>1. Project Scope</h4>
       <p>Automated classification of industrial maintenance records by applying supervised ML to unstructured text. Objective: generate structured labels ("Symptom" and "Cause") from Ternium's fault report database.</p>
       <h4>2. Data Preparation</h4>
@@ -694,12 +702,29 @@
         <img src="email.png" alt="Email" style="width:30px; height:26px;">
       </a>
     </div>
-    <p class="footer-note">© 2025 Fernando Varela Roman · Made with <span style="color:var(--accent)">❤</span> and a lot of <span style="color:var(--accent)">☕</span></p>
+    <p class="footer-note">© <span id="year">2026</span> Fernando Varela Roman · Made with <span style="color:var(--accent)">❤</span> and a lot of <span style="color:var(--accent)">☕</span></p>
   </section>
 
   <script>
-    function openModal(id) { document.getElementById(id).style.display = 'block'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    function openModal(id) {
+      document.getElementById(id).style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    // Cerrar con clic fuera del contenido o con Escape
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.modal').forEach(m => {
+        if (m.style.display === 'block') closeModal(m.id);
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
     const hamburger = document.getElementById('hamburger');
     const mainNav = document.getElementById('main-nav');
     const siteHeader = document.getElementById('site-header');
